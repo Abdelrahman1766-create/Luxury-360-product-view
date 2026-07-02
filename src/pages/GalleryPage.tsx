@@ -25,7 +25,7 @@ export const GalleryPage = () => {
   return (
     <AnimatedPage className="page">
       <section className="gallery-hero">
-        <Badge tone="lime">360 Products Gallery</Badge>
+        <Badge tone="lime">Галерея продуктов</Badge>
         <h1>Витрина, где карточка ощущается как сцена</h1>
         <p>Выберите продукт, откройте 3D-просмотр и вращайте модель мышью или касанием.</p>
       </section>

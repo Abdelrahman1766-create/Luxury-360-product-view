@@ -4,7 +4,9 @@ import { AnimatedPage } from '../components/AnimatedPage'
 import { Badge } from '../components/Badge'
 import { Button } from '../components/Button'
 import { FeatureCard } from '../components/FeatureCard'
-import { ProductViewer360 } from '../components/ProductViewer360'
+import { CreatorName3D } from '../components/three/CreatorName3D'
+import { KaiLogo3D, KaiLogoHero3D } from '../components/three/KaiLogo3D'
+import { ProductViewer360 } from '../components/three/ProductViewer360'
 import { products } from '../data/products'
 import { formatPrice } from '../utils/format'
 
@@ -14,22 +16,22 @@ const features = [
   {
     icon: <MousePointer2 size={22} />,
     title: 'Живое 360° управление',
-    text: 'Плавное вращение, мягкая инерция и точный touch-контроль на мобильных устройствах.',
+    text: 'Плавное вращение, мягкая инерция, автовращение и точный touch-контроль на мобильных устройствах.',
   },
   {
     icon: <Layers3 size={22} />,
-    title: 'Процедурные 3D-модели',
-    text: 'Каждый товар собран из геометрий Three.js, материалов, света и интерактивных точек.',
+    title: 'Реалистичный продукт',
+    text: 'Изображение iPhone аккуратно обрезано и встроено в тонкий стеклянно-металлический корпус.',
   },
   {
     icon: <ScanLine size={22} />,
     title: 'Hotspots на продукте',
-    text: 'Пульсирующие метки раскрывают важные детали прямо поверх 3D-сцены.',
+    text: 'Пульсирующие метки раскрывают важные детали, не перегружая внешний вид устройства.',
   },
   {
     icon: <ShieldCheck size={22} />,
-    title: 'Готово для портфолио',
-    text: 'Роутинг, адаптивность, темизация, анимации и чистая компонентная архитектура.',
+    title: 'Авторский showcase',
+    text: 'KAI-брендинг, имя автора, роутинг, адаптивность, темизация и чистая компонентная архитектура.',
   },
 ]
 
@@ -37,7 +39,7 @@ export const LandingPage = () => (
   <AnimatedPage className="page">
     <section className="hero-section">
       <div className="hero-copy">
-        <Badge tone="cyan">Новая форма digital-commerce</Badge>
+        <Badge tone="cyan">Университетская 3D-витрина</Badge>
         <motion.h1
           initial={{ opacity: 0, y: 24 }}
           animate={{ opacity: 1, y: 0 }}
@@ -53,11 +55,19 @@ export const LandingPage = () => (
         >
           Изучайте продукты со всех сторон с плавным 3D-взаимодействием, современным дизайном и визуальными эффектами.
         </motion.p>
+        <motion.p
+          className="creator-inline"
+          initial={{ opacity: 0, y: 12 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.24, duration: 0.5 }}
+        >
+          Проект разработан Эльмашадом
+        </motion.p>
         <motion.div
           className="hero-actions"
           initial={{ opacity: 0, y: 14 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.28, duration: 0.55 }}
+          transition={{ delay: 0.3, duration: 0.55 }}
         >
           <Button to="/gallery" icon={<ArrowRight size={18} />}>
             Открыть витрину
@@ -69,6 +79,7 @@ export const LandingPage = () => (
       </div>
 
       <div className="hero-visual">
+        <KaiLogoHero3D />
         <ProductViewer360 product={heroProduct} variant="hero" />
         <motion.div className="floating-card card-one" animate={{ y: [-8, 8, -8] }} transition={{ duration: 5.2, repeat: Infinity }}>
           <Box size={18} />
@@ -76,7 +87,7 @@ export const LandingPage = () => (
           <strong>{formatPrice(heroProduct.price)}</strong>
         </motion.div>
         <motion.div className="floating-card card-two" animate={{ y: [8, -10, 8] }} transition={{ duration: 4.8, repeat: Infinity }}>
-          <span>Поворот</span>
+          <span>Автовращение</span>
           <strong>360°</strong>
         </motion.div>
       </div>
@@ -86,10 +97,13 @@ export const LandingPage = () => (
       </div>
     </section>
 
+    <KaiLogo3D />
+    <CreatorName3D />
+
     <section className="section-block">
       <div className="section-heading">
         <Badge tone="violet">Премиальный опыт</Badge>
-        <h2>Не магазин. Визуальная сцена для продукта.</h2>
+        <h2>Не магазин. Визуальная сцена для продукта, бренда и автора.</h2>
       </div>
       <div className="features-grid">
         {features.map((feature) => (

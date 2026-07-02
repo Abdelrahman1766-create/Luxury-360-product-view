@@ -6,7 +6,7 @@ import { Badge } from '../components/Badge'
 import { Button } from '../components/Button'
 import { ProductCard } from '../components/ProductCard'
 import { ProductSpecs } from '../components/ProductSpecs'
-import { ProductViewer360 } from '../components/ProductViewer360'
+import { ProductViewer360 } from '../components/three/ProductViewer360'
 import { getProductById, products } from '../data/products'
 import { formatPrice } from '../utils/format'
 
@@ -24,7 +24,7 @@ export const ProductDetailsPage = () => {
     <AnimatedPage className="page">
       <Link className="back-link" to="/gallery">
         <ArrowLeft size={17} />
-        Вернуться в витрину
+        Вернуться в галерею
       </Link>
 
       <section className="details-layout">
@@ -53,7 +53,7 @@ export const ProductDetailsPage = () => {
           <div className="details-actions">
             <Button icon={<ShoppingBag size={18} />}>Добавить в подборку</Button>
             <Button to="/showcase" variant="ghost" icon={<Sparkles size={18} />}>
-              Открыть cinematic demo
+              Открыть 3D демо
             </Button>
           </div>
 
@@ -70,7 +70,7 @@ export const ProductDetailsPage = () => {
 
       <section className="section-block details-specs">
         <div className="section-heading">
-          <Badge tone="cyan">Спецификации</Badge>
+          <Badge tone="cyan">Характеристики</Badge>
           <h2>Техническая карточка продукта</h2>
         </div>
         <ProductSpecs product={product} />
@@ -78,7 +78,7 @@ export const ProductDetailsPage = () => {
 
       <section className="section-block">
         <div className="section-heading">
-          <Badge tone="lime">Еще в витрине</Badge>
+          <Badge tone="lime">Еще в галерее</Badge>
           <h2>Похожие продукты</h2>
         </div>
         <div className="product-grid compact">

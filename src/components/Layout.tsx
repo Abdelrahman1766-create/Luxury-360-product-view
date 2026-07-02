@@ -1,12 +1,12 @@
 import { AnimatePresence, motion } from 'framer-motion'
-import { Menu, Sparkles, X } from 'lucide-react'
+import { Menu, X } from 'lucide-react'
 import { useState } from 'react'
 import { NavLink, Outlet, useLocation } from 'react-router-dom'
 import { ThemeToggle } from './ThemeToggle'
 
 const navItems = [
   { to: '/', label: 'Главная' },
-  { to: '/gallery', label: 'Витрина' },
+  { to: '/gallery', label: 'Галерея продуктов' },
   { to: '/showcase', label: '3D демо' },
   { to: '/compare', label: 'Сравнение' },
   { to: '/about', label: 'О проекте' },
@@ -21,8 +21,8 @@ export const Layout = () => {
       <div className="aurora-bg" />
       <header className="navbar">
         <NavLink to="/" className="brand" onClick={() => setIsMenuOpen(false)}>
-          <span className="brand-mark">
-            <Sparkles size={18} />
+          <span className="brand-logo">
+            <img src="/assets/kai-logo.png" alt="Логотип KAI" />
           </span>
           <span>Luxe360</span>
         </NavLink>
@@ -64,6 +64,11 @@ export const Layout = () => {
       <AnimatePresence mode="wait">
         <Outlet key={location.pathname} />
       </AnimatePresence>
+
+      <footer className="site-footer">
+        <span>Luxe360 x KAI</span>
+        <strong>Дизайн и разработка: Эльмашад</strong>
+      </footer>
     </div>
   )
 }

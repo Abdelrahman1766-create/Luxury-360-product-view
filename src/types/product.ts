@@ -24,4 +24,5 @@ export type Product = {
   hotspots: ProductHotspot[]
   accent: string
   shape: ProductShape
+  imagePath?: string
 }

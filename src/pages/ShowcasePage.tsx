@@ -4,14 +4,14 @@ import { useState } from 'react'
 import type { CSSProperties } from 'react'
 import { AnimatedPage } from '../components/AnimatedPage'
 import { Badge } from '../components/Badge'
-import { ProductViewer360 } from '../components/ProductViewer360'
+import { ProductViewer360 } from '../components/three/ProductViewer360'
 import { products } from '../data/products'
 
 const labels = [
   { icon: <Orbit size={18} />, title: '360° drag', text: 'Свободное вращение с инерцией' },
-  { icon: <Zap size={18} />, title: 'Neon light', text: 'Реактивная подсветка сцены' },
-  { icon: <Cpu size={18} />, title: 'Three.js', text: 'Процедурная геометрия продукта' },
-  { icon: <Gauge size={18} />, title: 'Responsive', text: 'Touch-ready интерфейс' },
+  { icon: <Zap size={18} />, title: 'Neon light', text: 'Реалистичный rim light и мягкое свечение' },
+  { icon: <Cpu size={18} />, title: 'React Three Fiber', text: 'Изображение как texture внутри 3D-сцены' },
+  { icon: <Gauge size={18} />, title: 'Responsive', text: 'Touch-ready интерфейс для мобильных' },
 ]
 
 export const ShowcasePage = () => {
@@ -22,9 +22,10 @@ export const ShowcasePage = () => {
     <AnimatedPage className="showcase-page">
       <section className="showcase-stage" style={{ '--product-accent': selectedProduct.accent } as CSSProperties}>
         <div className="showcase-copy">
-          <Badge tone="pink">Interactive 3D Showcase</Badge>
+          <Badge tone="pink">Университетская 3D-витрина</Badge>
           <h1>{selectedProduct.name}</h1>
           <p>{selectedProduct.description}</p>
+          <span className="showcase-signature">Автор проекта: Эльмашад</span>
         </div>
 
         <ProductViewer360 product={selectedProduct} variant="fullscreen" />

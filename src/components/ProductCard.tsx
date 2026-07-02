@@ -2,7 +2,7 @@ import { motion, useMotionValue, useSpring, useTransform } from 'framer-motion'
 import { ArrowUpRight } from 'lucide-react'
 import type { CSSProperties, MouseEvent } from 'react'
 import { Button } from './Button'
-import { ProductViewer360 } from './ProductViewer360'
+import { ProductViewer360 } from './three/ProductViewer360'
 import { formatPrice } from '../utils/format'
 import type { Product } from '../types/product'
 

@@ -144,15 +144,32 @@ a {
 }
 
 .brand-mark,
+.brand-logo,
 .feature-icon,
 .compare-icon {
   display: inline-grid;
   place-items: center;
-  width: 34px;
-  height: 34px;
+  width: 38px;
+  height: 38px;
   border-radius: 8px;
   color: #071017;
   background: linear-gradient(135deg, var(--cyan), var(--lime));
+}
+
+.brand-logo {
+  overflow: hidden;
+  padding: 4px;
+  background:
+    radial-gradient(circle at 35% 25%, rgba(255, 255, 255, 0.95), rgba(255, 255, 255, 0.42)),
+    linear-gradient(135deg, var(--cyan), var(--lime));
+  box-shadow: 0 0 24px color-mix(in srgb, var(--cyan) 42%, transparent);
+}
+
+.brand-logo img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  filter: drop-shadow(0 4px 12px rgba(0, 0, 0, 0.28));
 }
 
 .desktop-nav {
@@ -400,6 +417,52 @@ h3 {
   min-width: 0;
 }
 
+.hero-kai-logo,
+.hero-kai-logo-fallback {
+  position: absolute;
+  top: 64px;
+  left: 8px;
+  z-index: 4;
+  width: 168px;
+  height: 168px;
+  overflow: hidden;
+  border-radius: 8px;
+  background:
+    radial-gradient(circle at 50% 45%, rgba(98, 247, 255, 0.2), transparent 68%),
+    var(--bg-elevated);
+}
+
+.hero-kai-logo-fallback {
+  display: grid;
+  place-items: center;
+  gap: 8px;
+  padding: 12px;
+}
+
+.hero-kai-logo-fallback img {
+  width: 112px;
+  height: 72px;
+  object-fit: contain;
+}
+
+.hero-kai-logo-fallback span,
+.creator-inline,
+.showcase-signature {
+  color: var(--cyan);
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.creator-inline {
+  display: inline-flex;
+  width: fit-content;
+  margin-top: 18px;
+  padding: 8px 10px;
+  border: 1px solid color-mix(in srgb, var(--cyan) 48%, transparent);
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--cyan) 10%, transparent);
+}
+
 .floating-card {
   position: absolute;
   z-index: 3;
@@ -459,6 +522,120 @@ h3 {
 
 .section-block {
   padding: 84px 0 0;
+}
+
+.kai-logo-section {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 0.95fr) minmax(320px, 1.05fr);
+  gap: 24px;
+  align-items: center;
+  min-height: 360px;
+  padding: 28px;
+  overflow: hidden;
+  border-radius: 8px;
+  background:
+    radial-gradient(circle at 75% 48%, rgba(98, 247, 255, 0.2), transparent 24rem),
+    linear-gradient(135deg, rgba(255, 255, 255, 0.08), transparent),
+    var(--bg-elevated);
+}
+
+.kai-logo-section::before {
+  position: absolute;
+  inset: 0;
+  content: "";
+  pointer-events: none;
+  background: linear-gradient(110deg, transparent 18%, rgba(255, 255, 255, 0.16), transparent 44%);
+  transform: translateX(-60%);
+  animation: glassSweep 7s ease-in-out infinite;
+}
+
+.kai-logo-copy {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  gap: 12px;
+}
+
+.kai-logo-copy span,
+.kai-logo-fallback span {
+  color: var(--cyan);
+  font-size: 13px;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+.kai-logo-copy p {
+  max-width: 520px;
+  color: var(--muted);
+  font-size: 16px;
+  line-height: 1.65;
+}
+
+.kai-logo-canvas {
+  position: relative;
+  height: 330px;
+  min-width: 0;
+}
+
+.kai-logo-fallback {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.kai-logo-fallback img {
+  width: 110px;
+  height: 110px;
+  object-fit: contain;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.86);
+  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.28);
+}
+
+.creator-3d-section {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 0.95fr) minmax(320px, 1.05fr);
+  gap: 24px;
+  align-items: center;
+  min-height: 330px;
+  margin-top: 18px;
+  padding: 28px;
+  overflow: hidden;
+  border-radius: 8px;
+  background:
+    radial-gradient(circle at 72% 50%, rgba(255, 79, 154, 0.16), transparent 22rem),
+    radial-gradient(circle at 28% 20%, rgba(98, 247, 255, 0.16), transparent 18rem),
+    var(--bg-elevated);
+}
+
+.creator-3d-copy {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  gap: 12px;
+}
+
+.creator-3d-copy span {
+  color: var(--pink);
+  font-size: 13px;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+.creator-3d-copy p {
+  max-width: 520px;
+  color: var(--muted);
+  font-size: 16px;
+  line-height: 1.65;
+}
+
+.creator-3d-canvas {
+  height: 300px;
+  min-width: 0;
 }
 
 .section-heading {
@@ -569,6 +746,25 @@ h3 {
   gap: 8px;
 }
 
+.viewer-status {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  z-index: 4;
+  max-width: calc(100% - 150px);
+  min-height: 34px;
+  display: inline-flex;
+  align-items: center;
+  padding: 0 10px;
+  border: 1px solid color-mix(in srgb, var(--product-accent, var(--cyan)) 42%, var(--line));
+  border-radius: 8px;
+  color: var(--product-accent, var(--cyan));
+  font-size: 12px;
+  font-weight: 800;
+  background: var(--bg-elevated);
+  backdrop-filter: blur(16px);
+}
+
 .viewer-controls button {
   width: 38px;
   height: 38px;
@@ -636,6 +832,14 @@ h3 {
   min-height: 280px;
   padding: 24px;
   text-align: center;
+}
+
+.viewer-fallback-image {
+  width: min(210px, 70%);
+  max-height: 260px;
+  object-fit: contain;
+  border-radius: 8px;
+  filter: drop-shadow(0 22px 44px rgba(0, 0, 0, 0.38));
 }
 
 .gallery-hero,
@@ -906,6 +1110,15 @@ h3 {
   line-height: 1;
 }
 
+.showcase-signature {
+  display: inline-flex;
+  width: fit-content;
+  padding: 8px 10px;
+  border: 1px solid color-mix(in srgb, var(--pink) 45%, transparent);
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--pink) 10%, transparent);
+}
+
 .showcase-labels {
   position: absolute;
   right: max(16px, calc((100% - 1180px) / 2));
@@ -1050,6 +1263,23 @@ h3 {
   min-height: auto;
 }
 
+.site-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  width: min(1180px, calc(100% - 32px));
+  min-height: 74px;
+  margin: 0 auto;
+  padding: 18px 0 28px;
+  color: var(--muted);
+  border-top: 1px solid var(--line);
+}
+
+.site-footer strong {
+  color: var(--text);
+}
+
 @keyframes auroraFlow {
   0% {
     transform: translate3d(-2%, -1%, 0) rotate(0deg) scale(1);
@@ -1079,6 +1309,16 @@ h3 {
   100% {
     opacity: 0;
     transform: scale(1.7);
+  }
+}
+
+@keyframes glassSweep {
+  0%,
+  55% {
+    transform: translateX(-70%);
+  }
+  100% {
+    transform: translateX(75%);
   }
 }
 
@@ -1127,6 +1367,14 @@ h3 {
   }
 
   .gallery-toolbar {
+    grid-template-columns: 1fr;
+  }
+
+  .kai-logo-section {
+    grid-template-columns: 1fr;
+  }
+
+  .creator-3d-section {
     grid-template-columns: 1fr;
   }
 
@@ -1201,6 +1449,19 @@ h3 {
     height: 430px;
   }
 
+  .kai-logo-section {
+    min-height: auto;
+    padding: 20px;
+  }
+
+  .kai-logo-canvas {
+    height: 300px;
+  }
+
+  .creator-3d-canvas {
+    height: 260px;
+  }
+
   .viewer-fullscreen {
     height: 470px;
   }
@@ -1211,6 +1472,14 @@ h3 {
 
   .floating-card {
     display: none;
+  }
+
+  .hero-kai-logo,
+  .hero-kai-logo-fallback {
+    top: 14px;
+    left: 12px;
+    width: 112px;
+    height: 112px;
   }
 
   .scroll-indicator {
@@ -1261,5 +1530,11 @@ h3 {
 
   .showcase-picker {
     bottom: 14px;
+  }
+
+  .site-footer {
+    align-items: flex-start;
+    flex-direction: column;
+    width: min(100% - 24px, 1180px);
   }
 }
